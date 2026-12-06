@@ -54,24 +54,7 @@ public class PhotoViewer extends BridgeActivity {
 
     private void createMainFragment(ArrayList<Image> imageList, JSObject options) throws Exception {
         try {
-            // Initialize a new FrameLayout as container for fragment
-            FrameLayout frameLayoutView = new FrameLayout(context);
-            frameLayoutView.setId(frameLayoutViewId);
-            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.MATCH_PARENT
-            );
-            // Apply the Layout Parameters to frameLayout
-            frameLayoutView.setLayoutParams(lp);
-            // Account for edge-to-edge status bar (Android 15/API 35+) so close/share
-            // buttons aren't drawn under the status bar and become untappable.
-            ViewCompat.setOnApplyWindowInsetsListener(frameLayoutView, (v, windowInsets) -> {
-                Insets sb = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars());
-                v.setPadding(v.getPaddingLeft(), sb.top, v.getPaddingRight(), v.getPaddingBottom());
-                return windowInsets;
-            });
-            // Add FrameLayout to bridge_layout_main
-            ((ViewGroup) bridge.getWebView().getParent()).addView(frameLayoutView);
+            addFragmentContainer();
             final MainFragment mainFragment = new MainFragment();
             mainFragment.setImageList(imageList);
             mainFragment.setOptions(options);
@@ -89,24 +72,7 @@ public class PhotoViewer extends BridgeActivity {
 
     private void createImageFragment(ArrayList<Image> imageList, Integer startFrom, JSObject options) throws Exception {
         try {
-            // Initialize a new FrameLayout as container for fragment
-            FrameLayout frameLayoutView = new FrameLayout(context);
-            frameLayoutView.setId(frameLayoutViewId);
-            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.MATCH_PARENT
-            );
-            // Apply the Layout Parameters to frameLayout
-            frameLayoutView.setLayoutParams(lp);
-            // Account for edge-to-edge status bar (Android 15/API 35+) so close/share
-            // buttons aren't drawn under the status bar and become untappable.
-            ViewCompat.setOnApplyWindowInsetsListener(frameLayoutView, (v, windowInsets) -> {
-                Insets sb = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars());
-                v.setPadding(v.getPaddingLeft(), sb.top, v.getPaddingRight(), v.getPaddingBottom());
-                return windowInsets;
-            });
-            // Add FrameLayout to bridge_layout_main
-            ((ViewGroup) bridge.getWebView().getParent()).addView(frameLayoutView);
+            addFragmentContainer();
             final ImageFragment imageFragment = new ImageFragment();
             imageFragment.setImage(imageList.get(startFrom));
             imageFragment.setOptions(options);
@@ -125,24 +91,7 @@ public class PhotoViewer extends BridgeActivity {
 
     private void createSliderFragment(ArrayList<Image> imageList, Integer startFrom, JSObject options) throws Exception {
         try {
-            // Initialize a new FrameLayout as container for fragment
-            FrameLayout frameLayoutView = new FrameLayout(context);
-            frameLayoutView.setId(frameLayoutViewId);
-            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.MATCH_PARENT
-            );
-            // Apply the Layout Parameters to frameLayout
-            frameLayoutView.setLayoutParams(lp);
-            // Account for edge-to-edge status bar (Android 15/API 35+) so close/share
-            // buttons aren't drawn under the status bar and become untappable.
-            ViewCompat.setOnApplyWindowInsetsListener(frameLayoutView, (v, windowInsets) -> {
-                Insets sb = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars());
-                v.setPadding(v.getPaddingLeft(), sb.top, v.getPaddingRight(), v.getPaddingBottom());
-                return windowInsets;
-            });
-            // Add FrameLayout to bridge_layout_main
-            ((ViewGroup) bridge.getWebView().getParent()).addView(frameLayoutView);
+            addFragmentContainer();
             final GalleryFullscreenFragment galleryFragment = new GalleryFullscreenFragment();
             galleryFragment.setImageList(imageList);
             galleryFragment.setStartFrom(startFrom);
@@ -159,6 +108,21 @@ public class PhotoViewer extends BridgeActivity {
         } catch (Exception e) {
             throw new Exception(e.getMessage());
         }
+    }
+
+    private void addFragmentContainer() {
+        FrameLayout container = new FrameLayout(context);
+        container.setId(frameLayoutViewId);
+        container.setLayoutParams(
+            new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT)
+        );
+        // Under the status bar in edge to edge mode the close and share buttons do not react to taps.
+        ViewCompat.setOnApplyWindowInsetsListener(container, (view, windowInsets) -> {
+            Insets statusBars = windowInsets.getInsets(WindowInsetsCompat.Type.statusBars());
+            view.setPadding(view.getPaddingLeft(), statusBars.top, view.getPaddingRight(), view.getPaddingBottom());
+            return windowInsets;
+        });
+        ((ViewGroup) bridge.getWebView().getParent()).addView(container);
     }
 
     private ArrayList<Image> convertJSArrayToImageList(JSArray jsArray) throws JSONException {
