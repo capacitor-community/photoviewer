@@ -11,6 +11,7 @@ import android.os.StrictMode
 import android.view.Gravity
 import android.widget.Toast
 import androidx.core.content.FileProvider
+import com.bumptech.glide.Glide
 import com.bumptech.glide.request.target.CustomTarget
 import com.bumptech.glide.request.target.Target
 import com.bumptech.glide.request.transition.Transition
@@ -68,7 +69,7 @@ class ShareImage {
         tmpImage = File(appContext.filesDir, fileName)
         val mImageToBeLoaded = ImageToBeLoaded()
         val toBeLoaded = image.url?.let { mImageToBeLoaded.getToBeLoaded(it) }
-        GlideApp.with(appContext)
+        Glide.with(appContext)
             .asBitmap()
             .load(toBeLoaded)
             .override(Target.SIZE_ORIGINAL, Target.SIZE_ORIGINAL)

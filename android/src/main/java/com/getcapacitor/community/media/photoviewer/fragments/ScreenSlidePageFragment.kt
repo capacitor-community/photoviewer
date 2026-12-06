@@ -21,6 +21,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import com.bumptech.glide.load.engine.DiskCacheStrategy
+import com.bumptech.glide.Glide
 import com.bumptech.glide.load.model.GlideUrl
 import com.bumptech.glide.load.model.LazyHeaders
 import com.getcapacitor.JSObject
@@ -130,7 +131,7 @@ class ScreenSlidePageFragment() : Fragment(), CallbackListener {
 
         if (toBeLoaded is String) {
             if (toBeLoaded.contains("base64")) {
-                GlideApp.with(appContext)
+                Glide.with(appContext)
                     .asBitmap()
                     .load(toBeLoaded)
                     .fitCenter()
@@ -143,7 +144,7 @@ class ScreenSlidePageFragment() : Fragment(), CallbackListener {
                     customHeaders.getString(key)?.let { lazyHeaders.addHeader(key, it) }
                 }
                 val glideUrl = GlideUrl(toBeLoaded, lazyHeaders.build())
-                GlideApp.with(appContext)
+                Glide.with(appContext)
                     .load(glideUrl)
                     .fitCenter()
                     .diskCacheStrategy(DiskCacheStrategy.ALL)
@@ -152,7 +153,7 @@ class ScreenSlidePageFragment() : Fragment(), CallbackListener {
         }
         if (toBeLoaded is File) {
             // load image from file
-            GlideApp.with(appContext)
+            Glide.with(appContext)
                 .asBitmap()
                 .load(toBeLoaded)
                 .fitCenter()
