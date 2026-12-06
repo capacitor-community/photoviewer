@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.load.engine.DiskCacheStrategy
 import com.getcapacitor.community.media.photoviewer.R
 import com.getcapacitor.community.media.photoviewer.databinding.ItemGalleryImageBinding
-import com.getcapacitor.community.media.photoviewer.helper.GlideApp
+import com.bumptech.glide.Glide
 import java.io.File
 import android.net.Uri;
 import android.util.Log
@@ -45,7 +45,7 @@ class GalleryImageAdapter(private val itemList: List<Image>) : RecyclerView
 
           if (toBeLoaded is String) {
             // load image from http
-            GlideApp.with(context!!)
+            Glide.with(context!!)
               .load(toBeLoaded)
               .centerCrop()
               .placeholder(R.drawable.ic_image_place_holder) //5
@@ -56,7 +56,7 @@ class GalleryImageAdapter(private val itemList: List<Image>) : RecyclerView
           }
           if (toBeLoaded is File) {
             // load image from file
-            GlideApp.with(context!!)
+            Glide.with(context!!)
               .asBitmap()
               .load(toBeLoaded)
               .centerCrop()

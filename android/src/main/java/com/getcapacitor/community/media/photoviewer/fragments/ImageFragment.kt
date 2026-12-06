@@ -27,7 +27,6 @@ import com.getcapacitor.community.media.photoviewer.R
 import com.getcapacitor.community.media.photoviewer.adapter.Image
 import com.getcapacitor.community.media.photoviewer.databinding.ImageFragmentBinding
 import com.getcapacitor.community.media.photoviewer.helper.BackgroundColor
-import com.getcapacitor.community.media.photoviewer.helper.GlideApp
 import com.getcapacitor.community.media.photoviewer.helper.ImageToBeLoaded
 import com.getcapacitor.community.media.photoviewer.helper.ShareImage
 import com.getcapacitor.community.media.photoviewer.listeners.OnSwipeTouchListener
@@ -165,7 +164,7 @@ class ImageFragment : Fragment() {
 
         if (toBeLoaded is String) {
             if (toBeLoaded.contains("base64")) {
-                GlideApp.with(appContext)
+                Glide.with(appContext)
                     .asBitmap()
                     .load(toBeLoaded)
                     .fitCenter()
@@ -178,7 +177,7 @@ class ImageFragment : Fragment() {
                     customHeaders.getString(key)?.let { lazyHeaders.addHeader(key, it) }
                 }
                 val glideUrl = GlideUrl(toBeLoaded, lazyHeaders.build())
-                GlideApp.with(appContext)
+                Glide.with(appContext)
                     .asBitmap()
                     .load(glideUrl)
                     .fitCenter()
@@ -188,7 +187,7 @@ class ImageFragment : Fragment() {
         }
         if (toBeLoaded is File) {
             // load image from file
-            GlideApp.with(appContext)
+            Glide.with(appContext)
                 .asBitmap()
                 .load(toBeLoaded)
                 .fitCenter()

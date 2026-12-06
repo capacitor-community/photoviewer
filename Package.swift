@@ -3,14 +3,14 @@ import PackageDescription
 
 let package = Package(
     name: "CapacitorCommunityPhotoviewer",
-    platforms: [.iOS(.v15)],
+    platforms: [.iOS(.v16)],
     products: [
         .library(
             name: "CapacitorCommunityPhotoviewer",
             targets: ["PhotoViewerPlugin"])
     ],
     dependencies: [
-        .package(url: "https://github.com/ionic-team/capacitor-swift-pm.git", from: "8.0.0"),
+        .package(url: "https://github.com/ionic-team/capacitor.git", from: "9.0.0"),
         .package(url: "https://github.com/SDWebImage/SDWebImage.git", from: "5.20.0"),
         .package(url: "https://github.com/yuriiik/ISVImageScrollView.git", from: "0.3.0")
     ],
@@ -18,8 +18,7 @@ let package = Package(
         .target(
             name: "PhotoViewerPlugin",
             dependencies: [
-                .product(name: "Capacitor", package: "capacitor-swift-pm"),
-                .product(name: "Cordova", package: "capacitor-swift-pm"),
+                .product(name: "Capacitor", package: "capacitor"),
                 .product(name: "SDWebImage", package: "SDWebImage"),
                 .product(name: "ISVImageScrollView", package: "ISVImageScrollView")
             ],
