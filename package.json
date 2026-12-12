@@ -1,6 +1,6 @@
 {
   "name": "@capacitor-community/photoviewer",
-  "version": "8.0.1",
+  "version": "9.0.0",
   "description": "PhotoViewer table images with fullscreen and sharing capabilities",
   "main": "dist/plugin.cjs.js",
   "module": "dist/esm/index.js",
