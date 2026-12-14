@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [9.0.0](https://github.com/capacitor-community/photoviewer/compare/v8.0.1...v9.0.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* update to Capacitor 9 ([#98](https://github.com/capacitor-community/photoviewer/issues/98))
+
+### Features
+
+* update to Capacitor 9 ([#98](https://github.com/capacitor-community/photoviewer/issues/98)) ([b7a307e](https://github.com/capacitor-community/photoviewer/commit/b7a307efacfcf0cb31796f5ae8e7d1b93628d787))
+
+
+### Bug Fixes
+
+* **android:** pad photo viewer buttons for edge-to-edge status bar ([#94](https://github.com/capacitor-community/photoviewer/issues/94)) ([264bbbf](https://github.com/capacitor-community/photoviewer/commit/264bbbfe2918192bda01d1da5c9e2e2067b6e889))
+
 ### [8.0.1](https://github.com/capacitor-community/photoviewer/compare/v8.0.0...v8.0.1) (2026-06-03)
 
 
