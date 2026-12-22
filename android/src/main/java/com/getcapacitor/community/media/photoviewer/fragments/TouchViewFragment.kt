@@ -1,6 +1,7 @@
 package com.getcapacitor.community.media.photoviewer.fragments
 
 import android.content.Context
+import android.content.DialogInterface
 import android.net.Uri
 import android.os.Bundle
 import android.os.Environment
@@ -85,15 +86,13 @@ class TouchViewFragment(private val callbackListener: CallbackListener): DialogF
         params.width = WindowManager.LayoutParams.MATCH_PARENT
         params.height = WindowManager.LayoutParams.MATCH_PARENT
         dialog!!.window!!.attributes = params as WindowManager.LayoutParams
-        dialog!!.setOnKeyListener { _, keyCode, _ ->
-            if (keyCode == KeyEvent.KEYCODE_BACK) {
-                callbackListener.onMenuToggle()
-                dismiss()
-                true // pretend we've processed it
-            } else false // pass on to be processed as normal
-        }
         // Call super onResume after sizing
         super.onResume()
+    }
+    // back closes the dialog through cancel, which also works with predictive back
+    override fun onCancel(dialog: DialogInterface) {
+        callbackListener.onMenuToggle()
+        super.onCancel(dialog)
     }
     override fun onDestroyView() {
         tvFragmentBinding = null
