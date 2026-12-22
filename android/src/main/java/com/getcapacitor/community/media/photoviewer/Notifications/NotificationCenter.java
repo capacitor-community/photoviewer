@@ -52,7 +52,8 @@ public class NotificationCenter {
     public synchronized void postNotification(String notificationName, Map<String, Object> _info) {
         ArrayList<MyRunnable> list = registeredObjects.get(notificationName);
         if (list != null) {
-            for (Iterator<MyRunnable> itr = list.iterator(); itr.hasNext(); ) {
+            // iterate over a copy, the exit observer removes itself while we post
+            for (Iterator<MyRunnable> itr = new ArrayList<MyRunnable>(list).iterator(); itr.hasNext(); ) {
                 MyRunnable r = itr.next();
                 if (r != null) {
                     r.setInfo(_info);
