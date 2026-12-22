@@ -168,6 +168,8 @@ public class PhotoViewerPlugin extends Plugin {
     }
 
     private void AddObserversToNotificationCenter() {
+        // drop an observer left over from a show() call that failed or never exited
+        NotificationCenter.defaultCenter().removeAllNotifications();
         NotificationCenter.defaultCenter().addMethodForNotification(
             "photoviewerExit",
             new MyRunnable() {
