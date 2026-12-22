@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [9.0.1](https://github.com/capacitor-community/photoviewer/compare/v9.0.0...v9.0.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **android:** prevent crash when closing the viewer ([#104](https://github.com/capacitor-community/photoviewer/issues/104)) ([c99b989](https://github.com/capacitor-community/photoviewer/commit/c99b9892fad5ee57fb17912931bcfeb59cc14da1))
+
 ## [9.0.0](https://github.com/capacitor-community/photoviewer/compare/v8.0.1...v9.0.0) (2026-12-12)
 
 
