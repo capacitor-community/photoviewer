@@ -180,6 +180,8 @@ public class PhotoViewerPlugin extends Plugin {
                     data.put("imageIndex", this.getInfo().get("imageIndex"));
                     data.put("message", this.getInfo().get("message"));
                     NotificationCenter.defaultCenter().removeAllNotifications();
+                    // the viewer took focus from the WebView, give it back so the keyboard shows again
+                    bridge.getActivity().runOnUiThread(() -> bridge.getWebView().requestFocus());
                     notifyListeners("jeepCapPhotoViewerExit", data);
                     return;
                 }
